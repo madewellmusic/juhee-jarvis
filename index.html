@@ -1,53 +1,250 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JUHEE JARVIS v2</title>
-  <style>
-    :root {
-      --bg:#0b1020; --panel:rgba(255,255,255,.08); --line:rgba(255,255,255,.14);
-      --text:#f4f7ff; --muted:#b8c2de; --accent:#ff5a65; --accent2:#ff9b73; --sky:#7dd3fc;
-      --shadow:0 20px 45px rgba(0,0,0,.35); --radius:24px;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:radial-gradient(circle at 10% 15%,rgba(255,90,101,.18),transparent 24%),radial-gradient(circle at 85% 10%,rgba(125,211,252,.16),transparent 22%),linear-gradient(160deg,#0a0f1d,#111933 42%,#0c1020);color:var(--text);min-height:100%}
-    body{min-height:100vh}.wrap{max-width:1620px;margin:0 auto;padding:28px}
-    .topbar{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:18px}
-    .hero,.clock,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-    .hero{padding:28px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 60%)}
-    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.10);color:#ffe1e3;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,.1);margin-bottom:14px}
-    h1{font-size:46px;line-height:1.02;margin:0;font-weight:900;letter-spacing:-1.4px}.subtitle{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.65;max-width:92%}.highlight{color:#fff4c2}
-    .hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}.mini-label{color:var(--muted);font-size:12px;margin-bottom:8px}.mini-value{font-weight:900;font-size:22px}
-    .clock{padding:24px;display:flex;flex-direction:column;justify-content:space-between}.date-line{color:var(--muted);font-size:15px}.big-time{font-size:58px;font-weight:900;letter-spacing:-2px;margin-top:6px}.big-sub{color:#ffd5d8;font-weight:800;margin-top:10px}
-    .grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{padding:22px}.card h2{margin:0 0 16px;font-size:20px;letter-spacing:-.5px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.tiny{font-size:12px;color:var(--muted)}
-    .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;border:1px solid rgba(255,255,255,.08);cursor:pointer;user-select:none}
-    .timeline{display:flex;flex-direction:column;gap:12px}.timeline-item{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:18px}.time-badge{border-radius:14px;padding:12px 10px;text-align:center;font-weight:900;background:linear-gradient(160deg,rgba(255,90,101,.25),rgba(255,155,115,.15));border:1px solid rgba(255,255,255,.1)}.item-title{font-weight:900;margin-bottom:6px}.item-desc{color:var(--muted);font-size:14px;line-height:1.5}
-    .checks{display:flex;flex-direction:column;gap:10px}.check{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)}.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}.check strong{display:block;margin-bottom:4px}.check span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
-    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick{padding:16px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);min-height:118px}.quick h3{margin:0 0 8px;font-size:16px}.quick p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-    input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.2);color:var(--text);border-radius:16px;padding:14px 16px;outline:0;font:inherit}textarea{min-height:126px;resize:vertical}.diet-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.diet-form2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.progress-wrap{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:999px;height:18px;overflow:hidden;margin:12px 0 10px}.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff5a65,#ff9b73,#7dd3fc);border-radius:999px;transition:width .35s ease}.small-muted{color:var(--muted);font-size:13px;line-height:1.55}
-    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}button{border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:12px 16px;border-radius:14px;font-weight:900;font:inherit;cursor:pointer;box-shadow:0 10px 25px rgba(255,90,101,.18)}button.secondary{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(255,255,255,.08)}
-    .output{margin-top:12px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;background:rgba(0,0,0,.18);border-radius:16px;border:1px solid rgba(255,255,255,.08);min-height:88px}.note-list{display:flex;flex-direction:column;gap:10px}.note{padding:14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);color:var(--muted);line-height:1.6;font-size:14px}.footer{margin-top:18px;color:var(--muted);text-align:center;font-size:13px}
-    @media(max-width:1280px){.topbar,.grid,.grid2{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.wrap{padding:18px}h1{font-size:34px}.big-time{font-size:42px}.hero-grid,.quick-grid,.diet-form,.diet-form2{grid-template-columns:1fr}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUHEE JARVIS v3</title>
+<style>
+:root {
+  --bg:#0b1020; --panel:rgba(255,255,255,.08); --line:rgba(255,255,255,.14);
+  --text:#f4f7ff; --muted:#b8c2de; --accent:#ff5a65; --accent2:#ff9b73; --sky:#7dd3fc;
+  --green:#34d399; --shadow:0 20px 45px rgba(0,0,0,.35); --radius:24px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:radial-gradient(circle at 10% 15%,rgba(255,90,101,.18),transparent 24%),radial-gradient(circle at 85% 10%,rgba(125,211,252,.16),transparent 22%),linear-gradient(160deg,#0a0f1d,#111933 42%,#0c1020);color:var(--text);min-height:100%}
+body{min-height:100vh} .wrap{max-width:1620px;margin:0 auto;padding:28px}
+.topbar{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:18px}
+.hero,.clock,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero{padding:28px;position:relative;overflow:hidden} .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 60%)}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.10);color:#ffe1e3;font-weight:700;font-size:13px;border:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+h1{font-size:46px;line-height:1.02;margin:0;font-weight:900;letter-spacing:-1.4px} .subtitle{margin-top:10px;color:var(--muted);font-size:16px;line-height:1.65;max-width:92%} .highlight{color:#fff4c2}
+.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px} .mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px} .mini-label{color:var(--muted);font-size:12px;margin-bottom:8px} .mini-value{font-weight:900;font-size:22px}
+.clock{padding:24px;display:flex;flex-direction:column;justify-content:space-between} .date-line{color:var(--muted);font-size:15px} .big-time{font-size:58px;font-weight:900;letter-spacing:-2px;margin-top:6px} .big-sub{color:#ffd5d8;font-weight:800;margin-top:10px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:18px} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px} .card{padding:22px} .card h2{margin:0 0 16px;font-size:20px;letter-spacing:-.5px} .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px} .tiny{font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px} .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;border:1px solid rgba(255,255,255,.08);cursor:pointer;user-select:none}
+.sched-card{margin-top:18px} .sched-header{display:grid;grid-template-columns:86px 1.1fr .9fr 1fr;gap:10px;color:var(--muted);font-size:12px;padding:0 12px 8px}
+.sched-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sched-row{display:grid;grid-template-columns:76px 1.2fr 1fr 1fr;gap:10px;align-items:center;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px}
+.sched-row.off{opacity:.62;background:rgba(255,255,255,.055)} .sched-date{font-weight:900;color:#ffd5d8} .sched-main{font-weight:900} .sched-time{color:#fff4c2;font-size:14px} .sched-layover{color:#9fd1ff;font-size:13px;line-height:1.35}
+.timeline{display:flex;flex-direction:column;gap:12px} .timeline-item{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:14px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);border-radius:18px} .time-badge{border-radius:14px;padding:12px 10px;text-align:center;font-weight:900;background:linear-gradient(160deg,rgba(255,90,101,.25),rgba(255,155,115,.15));border:1px solid rgba(255,255,255,.1)} .item-title{font-weight:900;margin-bottom:6px} .item-desc{color:var(--muted);font-size:14px;line-height:1.5}
+.checks{display:flex;flex-direction:column;gap:10px} .check{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)} .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)} .check strong{display:block;margin-bottom:4px} .check span{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .quick{padding:16px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);min-height:118px} .quick h3{margin:0 0 8px;font-size:16px} .quick p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+input,textarea,select{width:100%;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.2);color:var(--text);border-radius:16px;padding:14px 16px;outline:0;font:inherit} textarea{min-height:126px;resize:vertical} .diet-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px} .diet-form2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px} .progress-wrap{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:999px;height:18px;overflow:hidden;margin:12px 0 10px} .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#ff5a65,#ff9b73,#7dd3fc);border-radius:999px;transition:width .35s ease} .small-muted{color:var(--muted);font-size:13px;line-height:1.55}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px} button{border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:12px 16px;border-radius:14px;font-weight:900;font:inherit;cursor:pointer;box-shadow:0 10px 25px rgba(255,90,101,.18)} button.secondary{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.output{margin-top:12px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;background:rgba(0,0,0,.18);border-radius:16px;border:1px solid rgba(255,255,255,.08);min-height:88px} .note-list{display:flex;flex-direction:column;gap:10px} .note{padding:14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);color:var(--muted);line-height:1.6;font-size:14px} .footer{margin-top:18px;color:var(--muted);text-align:center;font-size:13px}
+@media(max-width:1280px){.topbar,.grid,.grid2{grid-template-columns:1fr}.hero-grid{grid-template-columns:repeat(2,1fr)}.sched-list{grid-template-columns:1fr}.sched-row{grid-template-columns:72px 1fr}.sched-time,.sched-layover{grid-column:2}}
+@media(max-width:760px){.wrap{padding:18px}h1{font-size:34px}.big-time{font-size:42px}.hero-grid,.quick-grid,.diet-form,.diet-form2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <section class="topbar">
     <div class="hero">
-      <div class="badge">✈️ JUHEE JARVIS v2 · Chief Purser + 52kg Project</div>
+      <div class="badge">✈️ JUHEE JARVIS v3 · May Schedule + 52kg Project</div>
       <h1>주희를 위한<br/>승무원 자비스</h1>
-      <div class="subtitle">티웨이 사무장 업무 흐름과 <span class="highlight">55kg → 52kg 다이어트 프로젝트</span>를 한 화면에 정리한 개인 대시보드. 비행 준비, 상황 대응, 멘트, 보고 문구, 메모, 식단/수분 체크까지 예쁘게 모아둔 서프라이즈 버전.</div>
+      <div class="subtitle">2026년 5월 비행 스케줄과 <span class="highlight">55kg → 52kg 프로젝트</span>를 한 화면에 정리한 버전. 헷갈렸던 D-60 표기는 빼고, 실제로 보기 쉬운 사무장용 흐름으로 정리했어.</div>
       <div class="hero-grid">
         <div class="mini"><div class="mini-label">비행 준비</div><div class="mini-value" id="countReady">0 / 6</div></div>
         <div class="mini"><div class="mini-label">다이어트 목표</div><div class="mini-value">52.0kg</div></div>
-        <div class="mini"><div class="mini-label">핵심 모드</div><div class="mini-value">사무장 운영</div></div>
+        <div class="mini"><div class="mini-label">5월 스케줄</div><div class="mini-value">반영 완료</div></div>
         <div class="mini"><div class="mini-label">오늘 컨디션</div><div class="mini-value">Hydrate ✨</div></div>
       </div>
     </div>
     <div class="clock">
       <div><div class="date-line" id="todayDate"></div><div class="big-time" id="nowTime"></div><div class="big-sub">Cabin Duty · Calm · Classy · Fit</div></div>
-      <div class="chips"><div class="chip">탑승 전 브리핑</div><div class="chip">서비스 운영</div><div class="chip">안전/보안</div><div class="chip">52kg Project</div></div>
+      <div class="chips"><div class="chip">5월 스케줄</div><div class="chip">비행 준비</div><div class="chip">52kg Project</div><div class="chip">사무장 모드</div></div>
+    </div>
+  </section>
+
+  <section class="card sched-card">
+    <div class="section-head"><h2>📅 2026년 5월 주희 스케줄</h2><div class="tiny">캡처 기준 반영 · 필요하면 주희가 직접 수정 가능</div></div>
+    <div class="sched-list">
+      <div class="sched-row ">
+      <div class="sched-date">5/1 금</div>
+      <div class="sched-main">407 ICN/BCN</div>
+      <div class="sched-time">09:05~18:00 (S:19:00)</div>
+      <div class="sched-layover">L/O 18:00~18:50</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/2 토</div>
+      <div class="sched-main">408 BCN/ICN</div>
+      <div class="sched-time">18:50(S:19:50)~+1 06:25</div>
+      <div class="sched-layover">L/O 18:00~18:50</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/3 일</div>
+      <div class="sched-main">408 BCN/ICN</div>
+      <div class="sched-time">18:50(S:19:50)~+1 06:25</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/4 월</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/5 화</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time">어린이날</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/6 수</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/7 목</div>
+      <div class="sched-main">GSA</div>
+      <div class="sched-time">05:00~10:00</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/8 금</div>
+      <div class="sched-main">JCRM</div>
+      <div class="sched-time">09:00~16:00</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/9 토</div>
+      <div class="sched-main">241/242 ICN/NRT/ICN</div>
+      <div class="sched-time">06:35~14:55</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/10 일</div>
+      <div class="sched-main">201/202 ICN/FUK/ICN</div>
+      <div class="sched-time">08:05~14:00</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/11 월</div>
+      <div class="sched-main">285/286 ICN/HSG/ICN</div>
+      <div class="sched-time">06:10~12:15</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/12 화</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/13 수</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/14 목</div>
+      <div class="sched-main">TR</div>
+      <div class="sched-time">09:00~18:00</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/15 금</div>
+      <div class="sched-main">725/908 GMP/CJU/KWJ</div>
+      <div class="sched-time">14:05~19:45</div>
+      <div class="sched-layover">L/O 19:45~07:55</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/16 토</div>
+      <div class="sched-main">901/902 · 903/904 KWJ/CJU/KWJ</div>
+      <div class="sched-time">07:55~14:30</div>
+      <div class="sched-layover">L/O 14:30~14:15</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/17 일</div>
+      <div class="sched-main">905/728 · 735/736 KWJ/CJU/GMP</div>
+      <div class="sched-time">14:15~22:15</div>
+      <div class="sched-layover">L/O 14:30~14:15</div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/18 월</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/19 화</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/20 수</div>
+      <div class="sched-main">743 GMP/CJU</div>
+      <div class="sched-time">16:20~18:45</div>
+      <div class="sched-layover">L/O 18:45~18:30</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/21 목</div>
+      <div class="sched-main">165 CJU/SIN</div>
+      <div class="sched-time">18:30~00:45</div>
+      <div class="sched-layover">L/O 18:45~18:30</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/22 금</div>
+      <div class="sched-main">165 CJU/SIN</div>
+      <div class="sched-time">18:30~00:45</div>
+      <div class="sched-layover">L/O 00:45~01:05</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/23 토</div>
+      <div class="sched-main">166 SIN/CJU</div>
+      <div class="sched-time">01:05~09:15</div>
+      <div class="sched-layover">L/O 00:45~01:05 / 09:15~10:15</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/24 일</div>
+      <div class="sched-main">836/837 · 742 CJU/CJU/GMP</div>
+      <div class="sched-time">10:15~16:55</div>
+      <div class="sched-layover">부처님오신날 / L/O 09:15~10:15</div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/25 월</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time">대체공휴일</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/26 화</div>
+      <div class="sched-main">SBY</div>
+      <div class="sched-time">06:00~19:00</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/27 수</div>
+      <div class="sched-main">651/652 GMP/KHH/GMP</div>
+      <div class="sched-time">09:00~17:40</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/28 목</div>
+      <div class="sched-main">033 ICN/CXR</div>
+      <div class="sched-time">17:00~22:30</div>
+      <div class="sched-layover">L/O 22:30~22:20</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/29 금</div>
+      <div class="sched-main">034 CXR/ICN</div>
+      <div class="sched-time">22:20~06:45</div>
+      <div class="sched-layover">L/O 22:30~22:20</div>
+    </div>
+<div class="sched-row ">
+      <div class="sched-date">5/30 토</div>
+      <div class="sched-main">034 CXR/ICN</div>
+      <div class="sched-time">22:20~06:45</div>
+      <div class="sched-layover"></div>
+    </div>
+<div class="sched-row off">
+      <div class="sched-date">5/31 일</div>
+      <div class="sched-main">OFF</div>
+      <div class="sched-time"></div>
+      <div class="sched-layover"></div>
+    </div>
     </div>
   </section>
 
@@ -80,13 +277,13 @@
 
   <section class="grid">
     <div class="card">
-      <div class="section-head"><h2>🛫 오늘의 사무장 타임라인</h2><div class="tiny">출근부터 도착 후 정리까지</div></div>
+      <div class="section-head"><h2>🛫 사무장 업무 흐름</h2><div class="tiny">D-60 같은 표현 제거</div></div>
       <div class="timeline">
-        <div class="timeline-item"><div class="time-badge">D-60</div><div><div class="item-title">브리핑 준비 / 승무원 컨디션 체크</div><div class="item-desc">특이 승객, 유아·휠체어·환승객, 지연·만석 여부, 기내 반입수하물 상황, 서비스 포인트, 비상업무 분담 확인.</div></div></div>
-        <div class="timeline-item"><div class="time-badge">D-40</div><div><div class="item-title">기내 점검 / 탑승 준비</div><div class="item-desc">장비 점검, 캐빈 상태 확인, GALLEY 준비, 좌석/비상구/서류 확인, 웰컴 포지션 배분.</div></div></div>
-        <div class="timeline-item"><div class="time-badge">BOARD</div><div><div class="item-title">탑승 / 게이트백 / 고객 응대</div><div class="item-desc">CBR 미응대 시 동선 효율 배치, 수하물 과다 시 게이트백 적극 안내, 특이 상황 즉시 공유.</div></div></div>
-        <div class="timeline-item"><div class="time-badge">INFLT</div><div><div class="item-title">서비스 운영 / 안전 관리</div><div class="item-desc">서비스 흐름 조율, 승객 컴플레인/컨디션 이슈 관리, 승무원 페이스 체크, 캡틴·지상과 커뮤니케이션.</div></div></div>
-        <div class="timeline-item"><div class="time-badge">ARR</div><div><div class="item-title">도착 후 정리 / 특이사항 보고</div><div class="item-desc">분실물, 불만 승객, 좌석 문제, 의료/보안/지연 관련 사항, 팀 피드백 간단 공유.</div></div></div>
+        <div class="timeline-item"><div class="time-badge">출근 전</div><div><div class="item-title">스케줄 / 컨디션 확인</div><div class="item-desc">편명, 공항, 출근시간, L/O 여부, 수면/수분 상태 확인. 비행날은 굶지 말고 단백질 먼저.</div></div></div>
+        <div class="timeline-item"><div class="time-badge">브리핑</div><div><div class="item-title">승무원 컨디션 / 특이 승객 체크</div><div class="item-desc">UM, WCHR, 유아, 연결편, 만석 여부, 수하물 과다 예상 여부, 서비스 포인트 공유.</div></div></div>
+        <div class="timeline-item"><div class="time-badge">탑승 전</div><div><div class="item-title">기내 점검 / 웰컴 포지션</div><div class="item-desc">장비, 갤리, 좌석 상태, 청결도 점검. CBR이 바쁘면 나머지 승무원 동선 효율 배치.</div></div></div>
+        <div class="timeline-item"><div class="time-badge">비행 중</div><div><div class="item-title">서비스 운영 / 안전 관리</div><div class="item-desc">서비스 흐름 조율, 컴플레인 대응, 팀 페이스 체크, 필요 시 기장/지상과 커뮤니케이션.</div></div></div>
+        <div class="timeline-item"><div class="time-badge">도착 후</div><div><div class="item-title">특이사항 보고 / 팀 피드백</div><div class="item-desc">분실물, 불만, 의료/보안/지연 관련 내용 기록. 팀원에게 짧게 칭찬과 피드백 공유.</div></div></div>
       </div>
     </div>
 
@@ -105,12 +302,10 @@
     <div class="card">
       <div class="section-head"><h2>⚡ 빠른 상황 대응 카드</h2><div class="tiny">실전용 요약</div></div>
       <div class="quick-grid">
-        <div class="quick"><h3>수하물 과다 / 게이트백</h3><p>“수하물 과다 시 게이트백 적극 진행” 원칙. 기내 수납 공간 부족 예상 시 탑승 초반부터 선제적으로 안내.</p></div>
+        <div class="quick"><h3>수하물 과다 / 게이트백</h3><p>수하물 과다 시 게이트백 적극 진행. 수납 부족 예상 시 탑승 초반부터 선제 안내.</p></div>
         <div class="quick"><h3>비행날 다이어트</h3><p>굶어서 버티기 금지. 단백질+수분 우선, 짠 음식은 줄이고 도착 후 폭식 방지.</p></div>
-        <div class="quick"><h3>지연 / 연결편 문의</h3><p>불확실한 정보 단정 금지. 확인 후 안내, 불편 공감, 지상 조치 여부를 명확히 분리 전달.</p></div>
+        <div class="quick"><h3>지연 / 연결편 문의</h3><p>불확실한 정보 단정 금지. 확인 후 안내, 불편 공감, 지상 조치 여부 분리 전달.</p></div>
         <div class="quick"><h3>컴플레인 승객</h3><p>감정 대응 금지. 사실 확인 → 공감 표현 → 해결 가능한 범위 설명 → 특이사항 메모.</p></div>
-        <div class="quick"><h3>팀 분위기 조율</h3><p>바쁜 비행일수록 짧고 명확하게. 탑승 전 한마디, 서비스 전 정리, 도착 후 칭찬 한마디.</p></div>
-        <div class="quick"><h3>사무장 코어 포인트</h3><p>차분함, 톤 다운된 리더십, 명확한 지시, 승객 앞에서는 안정감, 팀 안에서는 정리력.</p></div>
       </div>
     </div>
   </section>
@@ -143,14 +338,13 @@
       <div class="section-head"><h2>💖 주희 전용 리마인더</h2><div class="tiny">작지만 중요한 것들</div></div>
       <div class="note-list">
         <div class="note">52kg 프로젝트는 <strong style="color:#fff;">굶어서 빼는 게 아니라 비행 리듬 안에서 예쁘게 줄이는 것</strong>. 붓기와 폭식만 잡아도 흐름이 좋아짐.</div>
-        <div class="note">출근 전에 <strong style="color:#fff;">물 한 잔</strong>, 비행 중엔 수분과 립 상태 자주 체크.</div>
+        <div class="note">L/O 많은 주간은 수면·수분·나트륨 관리가 핵심. 무리한 절식보다 다음 식사 폭식을 막는 쪽이 더 중요.</div>
         <div class="note">사무장은 목소리 톤이 곧 안정감. <strong style="color:#fff;">천천히, 또렷하게</strong> 말하면 분위기가 정리됨.</div>
-        <div class="note">지연/컴플레인 상황일수록 <strong style="color:#fff;">사실 + 공감 + 해결 범위</strong> 세 박자로 설명.</div>
       </div>
     </div>
   </section>
 
-  <div class="footer">Made for 주희 · T'way chief purser dashboard · 52kg project surprise edition by 람보 ✨</div>
+  <div class="footer">Made for 주희 · 2026 May schedule · 52kg project surprise edition by 람보 ✨</div>
 </div>
 
 <script>
